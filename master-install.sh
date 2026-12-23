@@ -1,18 +1,24 @@
 #!/bin/sh
+set -e
 
-. ./install/base.sh
-. ./configure/pacman.sh
-. ./install/yay.sh
+sh ./configure/pacman.sh
+sh ./install/base.sh
+sh ./configure/network.sh
+sh ./configure/btrfs-snapper.sh
+sh ./configure/nouveau.sh
+sh ./configure/zram.sh
+sh ./configure/keyd.sh
+sh ./configure/pipewire.sh
+sh ./configure/ly.sh
+sh ./install/yay.sh
 
-. ./install/nvidia.sh
-. ./install/desktop.sh
-. ./install/terminal.sh
-. ./install/python.sh
-. ./install/utils.sh
-. ./install/dev.sh
-. ./install/apps.sh
-. ./install/fonts.sh
-. ./install/wiki.sh
-. ./install/scholar.sh
-
-
+sh ./install/nvidia.sh
+sh ./install/desktop.sh
+sh ./install/terminal.sh
+sh ./install/python.sh
+sh ./install/utils.sh
+sh ./install/dev.sh
+sh ./install/apps.sh
+sh ./install/fonts.sh
+sh ./install/wiki.sh
+sh ./install/scholar.sh
