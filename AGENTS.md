@@ -39,3 +39,26 @@ re-read whole files.
 After big code changes, refresh the graph with `graft build` (deterministic,
 no API key, $0).
 <!-- graft:end -->
+
+## Project Conventions & Audit Findings
+
+### 1. POSIX Compliance & Safety
+- **Use `set -e`**: All scripts should start with `set -e` to exit immediately on any command failure.
+- **Prefer `sh` over `.`**: In `master-install.sh`, use `sh ./script.sh` instead of `. ./script.sh` (sourcing) to prevent environment pollution (like `cd` commands affecting the parent shell).
+- **Subshells for Directory Changes**: Wrap `cd` commands in subshells `(...)` to keep directory changes local to the block.
+- **POSIX Redirection**: Avoid bashisms like `&>/dev/null`; use `>/dev/null 2>&1` instead.
+
+### 2. Sudo & Redirection
+- **The Redirection Pitfall**: Running `sudo echo "text" >> /file` fails because the redirection is performed by the current user shell, not `sudo`.
+- **The Fix**: Use `printf 'text\n' | sudo tee -a /file >/dev/null`.
+
+### 3. Idempotency
+- **Configuration Guards**: Before appending or editing system configs (like `/etc/pacman.conf`), check if the change already exists using `grep -q`.
+- **Database Sync**: Always run `sudo pacman -Syu` after modifying `pacman.conf` (e.g., enabling `[multilib]`) to ensure the local database reflects the new repositories.
+
+### 4. Package Naming
+- Always verify package names with `pacman -Si <package>` before adding them to scripts. Common pitfalls:
+  - `usb-modeswitch` (AUR/Debian style) vs `usb_modeswitch` (Arch repo).
+  - `arch-wiki-pages` (deprecated) vs `arch-wiki-docs`.
+  - `ttf-font-awesome` (deprecated) vs `otf-font-awesome`.
+
