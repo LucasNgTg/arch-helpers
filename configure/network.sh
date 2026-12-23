@@ -1,7 +1,8 @@
 #!/bin/sh
+set -e
 
-sudo touch /etc/NetworkManager/conf.d/wifi_backend.conf
+sudo mkdir -p /etc/NetworkManager/conf.d
 
-sudo echo "[device]\nwifi.backend=iwd" >> /etc/NetworkManager/conf.d/wifi_backend.conf
+printf '[device]\nwifi.backend=iwd\n' | sudo tee /etc/NetworkManager/conf.d/wifi_backend.conf >/dev/null
 
 sudo systemctl enable --now NetworkManager.service
