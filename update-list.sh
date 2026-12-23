@@ -1,5 +1,14 @@
 #!/bin/sh
+set -e
 
-pacman -Qneq | grep -v -x- -F -f packages.txt >> packages.txt
+touch packages.txt aur.txt
 
-pacman -Qmeq | grep -v -x- -F -f aur.txt >> aur.txt
+new_pkgs=$(pacman -Qneq | sed 's/^/-/' | grep -v -x -F -f packages.txt || true)
+if [ -n "$new_pkgs" ]; then
+  printf '%s\n' "$new_pkgs" >> packages.txt
+fi
+
+new_aur=$(pacman -Qmeq | sed 's/^/-/' | grep -v -x -F -f aur.txt || true)
+if [ -n "$new_aur" ]; then
+  printf '%s\n' "$new_aur" >> aur.txt
+fi
