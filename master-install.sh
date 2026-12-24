@@ -3,6 +3,7 @@ set -e
 
 sh ./configure/pacman.sh
 sh ./install/base.sh
+sh ./install/intel.sh
 sh ./configure/network.sh
 sh ./configure/btrfs-snapper.sh
 sh ./configure/nouveau.sh
