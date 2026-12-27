@@ -13,5 +13,3 @@ if ! grep -q '^ILoveCandy$' /etc/pacman.conf; then
 fi
 
 sudo sed -i '/^#\[multilib\]/,/^#Include = \/etc\/pacman\.d\/mirrorlist/ s/^#//' /etc/pacman.conf
-
-sudo pacman -Syu --noconfirm

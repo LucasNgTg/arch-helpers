@@ -1,9 +1,6 @@
 #!/bin/sh
 set -e
 
-# 1. Install necessary packages
-sudo pacman -S --noconfirm --needed mesa lib32-mesa
-
 # 2. Early KMS for Nouveau
 if ! grep -q 'nouveau' /etc/mkinitcpio.conf; then
     sudo sed -i 's/^MODULES=(\(.*\))/MODULES=(nouveau \1)/' /etc/mkinitcpio.conf
