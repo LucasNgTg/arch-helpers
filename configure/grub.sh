@@ -2,11 +2,11 @@
 set -e
 
 if [ -z "$1" ]; then
-    echo "Usage: $0 <partition>"
+    echo "Usage: $0 <disk>"
     exit 1
 fi
 
-BOOT_PARTITION="$1"
+DISK="$1"
 
-grub-install --efi-directory=/boot --bootloader-id=GRUB "$BOOT_PARTITION"
+grub-install --efi-directory=/boot --bootloader-id=GRUB "$DISK"
 grub-mkconfig -o /boot/grub/grub.cfg
