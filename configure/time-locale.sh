@@ -1,11 +1,11 @@
 #!/bin/sh
 set -e
 
-ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
-hwclock --systohc
+sudo ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
+sudo hwclock --systohc
 
-sed -i '158s/.//' /etc/locale.gen # English (Ireland)
-locale-gen
+sudo sed -i 's/^#en_IE.UTF-8 UTF-8/en_IE.UTF-8 UTF-8/' /etc/locale.gen
+sudo locale-gen
 
-echo "LANG=en_IE.UTF-8" >> /etc/locale.conf
-echo "KEYMAP=us" >> /etc/vconsole.conf
+printf 'LANG=en_IE.UTF-8\n' | sudo tee /etc/locale.conf > /dev/null
+printf 'KEYMAP=us\n' | sudo tee /etc/vconsole.conf > /dev/null
