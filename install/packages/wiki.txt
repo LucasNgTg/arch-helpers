@@ -1,0 +1,2 @@
+arch-wiki-docs
+man-db

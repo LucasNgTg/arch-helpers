@@ -1,0 +1,4 @@
+otf-font-awesome
+ttf-jetbrains-mono-nerd
+noto-fonts-cjk
+noto-fonts-extra

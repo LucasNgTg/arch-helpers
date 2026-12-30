@@ -1,0 +1,4 @@
+headroom-ai-bin
+nodejs-http-server
+omniroute
+vscodium-bin

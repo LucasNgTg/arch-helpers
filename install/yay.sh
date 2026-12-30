@@ -12,4 +12,15 @@ if ! command -v yay >/dev/null 2>&1; then
     makepkg -si --noconfirm
   )
   rm -rf /tmp/yay-bin
+
+  if [ -n "$HOME" ]; then
+    YAY_CONF_DIR="$HOME/.config/yay"
+  else
+    printf "[yay installation] Username: "
+    read -r NAME
+    YAY_CONF_DIR="/home/$NAME/.config/yay"
+  fi
+
+  mkdir -p "$YAY_CONF_DIR"
+  printf '{\n  "removemake": "yes"\n}\n' > "$YAY_CONF_DIR/config.json"
 fi

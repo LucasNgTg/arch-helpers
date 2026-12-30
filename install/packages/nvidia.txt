@@ -1,0 +1,4 @@
+nvidia-prime
+nvidia-settings
+mesa
+lib32-mesa

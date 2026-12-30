@@ -1,0 +1,5 @@
+ghostty
+fzf
+zoxide
+imagemagick
+resvg

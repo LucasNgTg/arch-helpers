@@ -1,17 +1,23 @@
 #!/bin/sh
 set -e
 
-sh ./configure/time-locale.sh
-sh ./configure/host.sh
+DIR=$(cd "$(dirname "$0")" && pwd)
 
-sh ./install/master-install.sh
+sh "$DIR/configure/pacman.sh"
+sh "$DIR/configure/time-locale.sh"
+sh "$DIR/configure/host.sh"
+sh "$DIR/configure/zram.sh"
 
-sh ./configure/network.sh
-sh ./configure/nouveau.sh
-sh ./configure/keyd.sh
+sh "$DIR/install/master-install.sh"
 
-systemctl enable --now sshd
-systemctl enable --now bluetooth
-systemctl enable --now reflector.timer
-systemctl enable --now libvirtd
-systemctl enable --now firewalld
+sh "$DIR/configure/network.sh"
+sh "$DIR/configure/nouveau.sh"
+sh "$DIR/configure/keyd.sh"
+
+sudo systemctl enable --now sshd
+sudo systemctl enable --now bluetooth
+sudo systemctl enable --now reflector.timer
+sudo systemctl enable --now libvirtd
+sudo systemctl enable --now firewalld
+
+sh "$DIR/configure/pipewire.sh"

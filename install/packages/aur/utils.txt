@@ -1,0 +1,7 @@
+dragon-drop
+figma-agent-linux-bin
+fuse-archive
+paccache-hook
+snap-pac-grub
+wleave
+xdg-desktop-portal-termfilechooser-hunkyburrito-git

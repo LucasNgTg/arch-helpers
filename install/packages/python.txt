@@ -1,0 +1,10 @@
+python-evdev
+python-parsedatetime
+python-pint
+python-pip
+python-platformdirs
+python-pytz
+python-setuptools
+python-six
+python-sympy
+python-uv
