@@ -1,5 +1,4 @@
 octave
-opencode
 texlive
 qemu-full
 libvirt
