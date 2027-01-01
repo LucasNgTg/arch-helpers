@@ -38,12 +38,12 @@ if [ -s "$PACK_FILE" ]; then
 fi
 
 # Install AUR packages
-if [ -s "$AUR_FILE" ]; then
+if [ $EUID -ne 0 ] && [ -s "$AUR_FILE" ]; then
     xargs -a "$AUR_FILE" yay -S --noconfirm --needed
 fi
 
 # Install Flatpaks
-if [ -s "$FLAT_FILE" ]; then
+if [ $EUID -ne 0 ] && [ -s "$FLAT_FILE" ]; then
     flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     xargs -a "$FLAT_FILE" flatpak install --user flathub -y
 fi
