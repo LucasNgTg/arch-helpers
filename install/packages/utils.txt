@@ -24,7 +24,6 @@ zip
 cloudflared
 docker
 docker-compose
-flameshot
 xdg-terminal-exec
 syncthing
 openssh

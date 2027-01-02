@@ -10,7 +10,6 @@ hyprlock
 hyprpaper
 hyprpicker
 hyprpolkitagent
-hyprshot
 hyprsunset
 hyprwayland-scanner
 xdg-desktop-portal-hyprland
