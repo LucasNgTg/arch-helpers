@@ -25,8 +25,8 @@ collect_packages() {
 }
 
 # Collect all package categories
-collect_packages "" "$PACK_FILE" base intel nvidia desktop terminal python utils dev apps fonts wiki scholar
-collect_packages "aur/" "$AUR_FILE" apps dev fonts nvidia python scholar terminal utils
+collect_packages "" "$PACK_FILE" base intel desktop terminal python utils dev apps fonts wiki scholar
+collect_packages "aur/" "$AUR_FILE" apps dev fonts python scholar terminal utils
 collect_packages "flatpak/" "$FLAT_FILE" apps
 
 # Install yay first

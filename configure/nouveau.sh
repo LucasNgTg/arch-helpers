@@ -15,6 +15,6 @@ fi
 
 # 4. Environment variables for Wayland/Hyprland on Nouveau
 # Using tee -a with grep check for idempotency
-if ! grep -q '^WLR_NO_HARDWARE_CURSORS=1' /etc/environment; then
-    echo "WLR_NO_HARDWARE_CURSORS=1" | sudo tee -a /etc/environment > /dev/null
-fi
+# if ! grep -q '^WLR_NO_HARDWARE_CURSORS=1' /etc/environment; then
+#     echo "WLR_NO_HARDWARE_CURSORS=1" | sudo tee -a /etc/environment > /dev/null
+# fi
